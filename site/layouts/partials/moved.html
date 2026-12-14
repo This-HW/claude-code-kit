@@ -1,0 +1,30 @@
+{{- $routes := dict
+  "/about" "/"
+  "/getting-started" "/docs/getting-started/"
+  "/posts/2026-07-02-harness-engineering-in-practice" "/blog/harness-engineering-in-practice/"
+  "/posts/2026-07-03-auditing-your-own-gates" "/blog/auditing-your-own-gates/"
+  "/posts/2026-07-03-durable-executor-machine-gate" "/blog/durable-executor-machine-gate/"
+  "/posts/2026-07-07-the-last-task-never-closes" "/blog/the-last-task-never-closes/"
+-}}
+{{- $path := index $routes .Path | default "/blog/" -}}
+{{- if .IsHome -}}
+  {{- $path = "/" -}}
+{{- end -}}
+{{- $languagePrefix := "" -}}
+{{- if eq .Lang "ko" -}}
+  {{- $languagePrefix = "/ko" -}}
+{{- end -}}
+{{- $destination := printf "https://hiway.thishw.com%s%s" $languagePrefix $path -}}
+<!DOCTYPE html>
+<html lang="{{ .Lang }}">
+<head>
+  {{ partial "head.html" . }}
+  <link rel="canonical" href="{{ $destination }}">
+  <meta http-equiv="refresh" content="0; url={{ $destination }}">
+</head>
+<body>
+  <main>
+    <p><a href="{{ $destination }}">{{ if eq .Lang "ko" }}이 페이지는 hiway.thishw.com으로 옮겼습니다{{ else }}This page has moved to hiway.thishw.com{{ end }}</a></p>
+  </main>
+</body>
+</html>
